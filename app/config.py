@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     OPENAI_API_KEY: str
     OPENAI_MODEL: str = "gpt-4o"
     OPENAI_API_BASE: str = "https://api.openai.com/v1"
+    OPENAI_MODEL_TEMPERATURE: float = 0
     
     class Config:
         env_file = ".env"

@@ -91,3 +91,31 @@ Sem GPU dedicada, desempenho será limitado.
 | LLaVA 13B    | Boa                  | Médio      | MVP local      |
 | Qwen2-VL 7B  | Muito Boa            | Boa        | Recomendado    |
 | Qwen2-VL 72B | Excelente            | Muito Boa  | Produção local |
+
+
+Sim. Há modelos e plataformas de IA **especializados ou bem adaptados** para identificar componentes de arquitetura de software a partir de imagens (diagramas, desenhos técnicos, prints de whiteboard) e inferir **fluxos de dados**. As alternativas se dividem em categorias.
+
+---
+
+# 5. Modelos Multimodais de Grande Porte (Vision + Reasoning)
+
+São atualmente as opções mais completas para esse tipo de tarefa.
+
+## GPT-4o / GPT-4 Vision (OpenAI)
+
+* Interpreta diagramas de arquitetura, C4, UML e cloud diagrams.
+* Identifica componentes (APIs, bancos, filas, microsserviços).
+* Explica fluxo de dados e dependências.
+* Não é treinado exclusivamente para arquitetura, mas tem excelente desempenho.
+
+## Claude 3 (Anthropic – Opus / Sonnet)
+
+* Forte em leitura semântica de diagramas técnicos.
+* Bom para arquiteturas corporativas e cloud (AWS, Azure, GCP).
+* Menor foco em padronização automática (ex: exportar para C4).
+
+## Gemini 1.5 Pro (Google)
+
+* Boa interpretação visual e contextual.
+* Forte em arquiteturas baseadas em GCP e microsserviços.
+* Ainda inconsistente para diagramas muito complexos.

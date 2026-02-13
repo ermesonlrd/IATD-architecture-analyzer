@@ -12,7 +12,7 @@ def call_vision_model(system_prompt: str, user_prompt: str, image: bytes):
         messages=[
             {
                 "role": "system",
-                "content": system_prompt
+                "content":  f"{system_prompt} Responda estritamente em formato JSON."
             },
             {
                 "role": "user",
@@ -25,27 +25,22 @@ def call_vision_model(system_prompt: str, user_prompt: str, image: bytes):
                         }
                     }
                 ]
-            }            
+            }
         ],
         response_format={"type": "json_object"},
-        temperature=0
+        temperature=settings.OPENAI_MODEL_TEMPERATURE
     )
     return response.choices[0].message.content
+
 
 def call_text_model(system_prompt: str, user_prompt: str):
     response = client.chat.completions.create(
         model=settings.OPENAI_MODEL,
         messages=[
-            {
-                "role": "system",
-                "content": system_prompt
-            },
-            {
-                "role": "user",
-                "content": user_prompt
-            }
+            {"role": "system", "content":  f"{system_prompt} Responda estritamente em formato JSON."},
+            {"role": "user", "content": user_prompt},
         ],
         response_format={"type": "json_object"},
-        temperature=0
+        temperature=settings.OPENAI_MODEL_TEMPERATURE
     )
     return response.choices[0].message.content
