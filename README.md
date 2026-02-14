@@ -59,6 +59,50 @@ uv run uvicorn app.main:app --reload --port 8080
 
 Acesse a documentação interativa em http://localhost:8080/docs
 
+## Estrutura do Projeto
+
+```
+architecture-analyzer/
+├── .env
+├── .env.template
+├── .git/
+├── .gitignore
+├── .python-version
+├── .venv/
+├── app/
+│   ├── api/                        # Roteamento e endpoints da API
+│   │   └── v1/                     # Versão 1 da API
+│   │       ├── endpoints/
+│   │       │   ├── health.py
+│   │       │   └── system_analyzer.py
+│   │       └── router.py
+│   ├── config.py                  # Configurações e variáveis de ambiente
+│   ├── llm/                       # Integração com modelos de linguagem
+│   │   ├── client.py              # Cliente para comunicação com a API da OpenAI
+│   │   └── prompts.py             # Prompts para extração de arquitetura e análise STRIDE
+│   ├── main.py                    # Aplicação FastAPI principal
+│   ├── schemas.py                 # Modelos Pydantic para validação de dados
+│   ├── services/                  # Lógica de análise e processamento  (normalização, STRIDE, visão)
+│   │   ├── normalization/
+│   │   │   └── normalizer.py
+│   │   ├── stride/
+│   │   │   └── analyzer.py
+│   │   └── vision/
+│   │       └── extractor.py       # Lógica de extração de arquitetura a partir de imagens
+│   └── utils/                     # Helpers utilitários
+│       ├── format.py
+│       └── upload_files.py
+├── images/                        # Imagens de exemplo para extração de arquitetura
+│   ├── arquitetura1.png
+│   └── arquitetura2.png
+├── MODELOS.md
+├── pyproject.toml                 # Configurações do projeto e dependências
+├── README.md
+├── TESTES_COMPARACAO.md
+├── tmp/
+└── uv.lock
+```
+
 # Referências
 - https://github.com/yacwagh/arrows
 - https://developers.openai.com/api/docs/guides/structured-outputs
