@@ -1,0 +1,429 @@
+{
+  "file_name": "arquitetura1.png",
+  "content_type": "image/png",
+  "file_size": "861.22 KB",
+  "architecture": {
+    "components": [
+      {
+        "id": "users-sei",
+        "name": "SEI End Users",
+        "type": "Human Users (Clients)",
+        "description": "External users accessing the SEI application via web browsers or API clients. (Label on diagram: Usuários SEI). Assumed untrusted.",
+        "assets": [
+          "asset-user-credentials",
+          "asset-user-data"
+        ],
+        "trustLevel": "untrusted"
+      },
+      {
+        "id": "aws-shield",
+        "name": "AWS Shield (DDoS Protection)",
+        "type": "Edge Service (DDoS Protection)",
+        "description": "Managed AWS service protecting against volumetric and protocol DDoS attacks in front of CloudFront/ALB. Diagram shows traffic passes through Shield before CloudFront.",
+        "assets": [],
+        "trustLevel": "edge"
+      },
+      {
+        "id": "cloudfront",
+        "name": "Amazon CloudFront (CDN)",
+        "type": "CDN / Edge Proxy",
+        "description": "Content Delivery Network and reverse proxy in front of the application, terminating TLS and caching static content. Forwards requests to WAF/ALB. May hold TLS certs and cached responses.",
+        "assets": [
+          "asset-tls-certs",
+          "asset-cached-content"
+        ],
+        "trustLevel": "edge"
+      },
+      {
+        "id": "aws-waf",
+        "name": "AWS WAF",
+        "type": "Web Application Firewall",
+        "description": "Managed web application firewall applied to CloudFront / ALB to filter layer 7 attacks and bad requests. Evaluates HTTP requests and blocks or allows them.",
+        "assets": [],
+        "trustLevel": "edge"
+      },
+      {
+        "id": "vpc",
+        "name": "VPC (Virtual Private Cloud)",
+        "type": "Network Boundary",
+        "description": "AWS Virtual Private Cloud hosting public and private subnets across three Availability Zones in sa-east-1. Provides network isolation for internal components.",
+        "assets": [],
+        "trustLevel": "internal"
+      },
+      {
+        "id": "alb",
+        "name": "Application Load Balancer (Public Subnets)",
+        "type": "Load Balancer",
+        "description": "Public-facing Application Load Balancer in public subnets that receives traffic from CloudFront/WAF and forwards to private backend instances. Terminates (or passes) TLS depending on deployment.",
+        "assets": [
+          "asset-tls-certs"
+        ],
+        "trustLevel": "dmz"
+      },
+      {
+        "id": "seiserver-asg",
+        "name": "SEI / SIP Application Servers (Auto Scaling Group)",
+        "type": "EC2 Auto Scaling Group / Application Servers",
+        "description": "Stateless/stateful web/API application servers running SEI/SIP across multiple Availability Zones in private subnets. Serve application logic, authenticate users, read/write to DB, cache, file store, and index/search nodes. (Diagram shows multiple SEI/SIP instances across AZs and an 'Auto Scaling (API Server)' indicator.) Assumption: hosts application code and in-memory app state.",
+        "assets": [
+          "asset-application-code",
+          "asset-user-sessions",
+          "asset-user-data"
+        ],
+        "trustLevel": "internal"
+      },
+      {
+        "id": "solr-asg",
+        "name": "Solr (Search Index) Auto Scaling",
+        "type": "Search Cluster (Auto-scaling EC2 or similar)",
+        "description": "Search index (Solr) nodes in a private subnet with auto-scaling. Provides indexing and search capabilities for the SEI application. Stores Solr index data which may include sensitive document metadata.",
+        "assets": [
+          "asset-solr-index"
+        ],
+        "trustLevel": "internal"
+      },
+      {
+        "id": "efs",
+        "name": "Amazon EFS (NFS) Multi-AZ",
+        "type": "File Storage (NFS)",
+        "description": "Shared file system (NFS) used by application servers for persisted files, documents and attachments. Multi-AZ to be available to instances across AZs (labelled Amazon Elastic File System).",
+        "assets": [
+          "asset-filesystem-data"
+        ],
+        "trustLevel": "restricted"
+      },
+      {
+        "id": "rds-primary",
+        "name": "Amazon RDS (Primary)",
+        "type": "Relational Database (Primary)",
+        "description": "Primary RDS instance hosting the application's relational data (user records, application state). Diagram shows a primary and secondary RDS for HA. Stores confidential system and user data.",
+        "assets": [
+          "asset-relational-data",
+          "asset-db-credentials"
+        ],
+        "trustLevel": "restricted"
+      },
+      {
+        "id": "rds-secondary",
+        "name": "Amazon RDS (Secondary / Replica)",
+        "type": "Relational Database (Replica)",
+        "description": "Secondary / read replica of the primary RDS instance used for failover / read scaling. Receives replication traffic from primary RDS.",
+        "assets": [
+          "asset-relational-data"
+        ],
+        "trustLevel": "restricted"
+      },
+      {
+        "id": "elasticache",
+        "name": "Amazon ElastiCache (memcached) Multi-AZ",
+        "type": "In-memory Cache",
+        "description": "Memcached cluster used for caching application data and sessions to improve performance. Data stored may include session tokens or derived user data (transient).",
+        "assets": [
+          "asset-cache-data"
+        ],
+        "trustLevel": "internal"
+      },
+      {
+        "id": "aws-cloudtrail",
+        "name": "AWS CloudTrail",
+        "type": "Logging / Audit Service (AWS managed)",
+        "description": "AWS managed service recording API activity and events for auditing. Stores management-plane and data-plane events (delivered to S3/CloudWatch). Shown on diagram as external AWS service.",
+        "assets": [
+          "asset-audit-logs"
+        ],
+        "trustLevel": "external-service"
+      },
+      {
+        "id": "aws-kms",
+        "name": "AWS KMS (Key Management Service)",
+        "type": "Key Management / Cryptography (AWS managed)",
+        "description": "Manages encryption keys used to encrypt databases, backups, and other secrets. Diagram indicates KMS usage — keys are sensitive.",
+        "assets": [
+          "asset-encryption-keys"
+        ],
+        "trustLevel": "external-service"
+      },
+      {
+        "id": "aws-backup",
+        "name": "AWS Backup",
+        "type": "Backup Service (AWS managed)",
+        "description": "Service used to orchestrate backups of RDS, EFS, and other resources. Stores backups and snapshots which contain production data.",
+        "assets": [
+          "asset-backups"
+        ],
+        "trustLevel": "external-service"
+      },
+      {
+        "id": "cloudwatch",
+        "name": "Amazon CloudWatch",
+        "type": "Monitoring / Logging (AWS managed)",
+        "description": "Collects metrics, logs, and alarms from application servers, ALBs, and other AWS services. Used for alerting and operational monitoring.",
+        "assets": [
+          "asset-metrics-logs"
+        ],
+        "trustLevel": "external-service"
+      },
+      {
+        "id": "ses",
+        "name": "Amazon SES (Simple Email Service)",
+        "type": "Email Delivery Service (AWS managed)",
+        "description": "Service used by application servers to send notification and system emails to users. May contain personal data and system messages.",
+        "assets": [
+          "asset-email-contents"
+        ],
+        "trustLevel": "external-service"
+      }
+    ],
+    "assets": [
+      {
+        "id": "asset-user-credentials",
+        "name": "User Credentials (passwords, session tokens)",
+        "description": "Passwords, OTPs, session tokens and authentication artifacts used to authenticate users to SEI.",
+        "sensitivity": "high"
+      },
+      {
+        "id": "asset-user-data",
+        "name": "User / SEI Application Data",
+        "description": "Application-specific data and documents managed by SEI (may include PII, case documents, legal records).",
+        "sensitivity": "high"
+      },
+      {
+        "id": "asset-application-code",
+        "name": "Application Code / Binaries",
+        "description": "SEI application code, configuration and deployed binaries on EC2 instances.",
+        "sensitivity": "medium"
+      },
+      {
+        "id": "asset-filesystem-data",
+        "name": "Shared Files / Attachments (EFS)",
+        "description": "Files and attachments stored on EFS (documents, uploaded files).",
+        "sensitivity": "high"
+      },
+      {
+        "id": "asset-relational-data",
+        "name": "Relational Database Records (RDS)",
+        "description": "Primary persistent relational data for the application including user profiles, case metadata, transactions.",
+        "sensitivity": "high"
+      },
+      {
+        "id": "asset-db-credentials",
+        "name": "Database Credentials and Connection Strings",
+        "description": "Secrets used by application servers to connect to RDS instances.",
+        "sensitivity": "high"
+      },
+      {
+        "id": "asset-cache-data",
+        "name": "Cache Entries (ElastiCache)",
+        "description": "Transient cached data and possibly session information stored in the memcached cluster.",
+        "sensitivity": "medium"
+      },
+      {
+        "id": "asset-solr-index",
+        "name": "Solr Search Index and Metadata",
+        "description": "Indexes and search metadata used for search queries. May contain document snippets or metadata derived from confidential documents.",
+        "sensitivity": "medium"
+      },
+      {
+        "id": "asset-tls-certs",
+        "name": "TLS Certificates / Keys",
+        "description": "Certificates and private keys used by CloudFront / ALB to terminate TLS. May be stored/managed in AWS (ACM) or externally.",
+        "sensitivity": "high"
+      },
+      {
+        "id": "asset-audit-logs",
+        "name": "Audit & CloudTrail Logs",
+        "description": "Operational and audit logs produced by AWS services and application components (CloudTrail, CloudWatch). May contain sensitive operational details and PII in some events.",
+        "sensitivity": "medium"
+      },
+      {
+        "id": "asset-encryption-keys",
+        "name": "KMS Encryption Keys",
+        "description": "Master keys used to encrypt databases, backups, EFS, and other sensitive artifacts.",
+        "sensitivity": "high"
+      },
+      {
+        "id": "asset-backups",
+        "name": "Backups and Snapshots",
+        "description": "Backups of RDS, EFS and other resources stored by AWS Backup. Contain full copies of production data.",
+        "sensitivity": "high"
+      },
+      {
+        "id": "asset-metrics-logs",
+        "name": "Metrics and Operational Logs (CloudWatch)",
+        "description": "Monitoring metrics, application logs and alarms; used for incident response and troubleshooting.",
+        "sensitivity": "medium"
+      },
+      {
+        "id": "asset-email-contents",
+        "name": "Emails Sent via SES",
+        "description": "System-generated emails which may contain PII or system links (password resets, notifications).",
+        "sensitivity": "medium"
+      }
+    ],
+    "dataFlows": [
+      {
+        "id": "flow-users-to-cloudfront",
+        "source": "users-sei",
+        "destination": "cloudfront",
+        "description": "HTTPS requests from end users to CloudFront including authentication requests, page requests, file downloads and uploads. May include user credentials, PII and uploaded documents.",
+        "dataClassification": "confidential"
+      },
+      {
+        "id": "flow-cloudfront-to-aws-shield",
+        "source": "cloudfront",
+        "destination": "aws-shield",
+        "description": "Traffic route through AWS Shield for DDoS inspection/mitigation before reaching CloudFront (control and metric data exchanged).",
+        "dataClassification": "public"
+      },
+      {
+        "id": "flow-cloudfront-to-waf",
+        "source": "cloudfront",
+        "destination": "aws-waf",
+        "description": "HTTP request inspection by AWS WAF (request headers, body snippets, IP) to apply rules. Contains potentially sensitive request content.",
+        "dataClassification": "confidential"
+      },
+      {
+        "id": "flow-waf-to-alb",
+        "source": "aws-waf",
+        "destination": "alb",
+        "description": "Filtered/allowed HTTP(s) requests forwarded from WAF/CloudFront to the public ALB.",
+        "dataClassification": "confidential"
+      },
+      {
+        "id": "flow-alb-to-seiserver",
+        "source": "alb",
+        "destination": "seiserver-asg",
+        "description": "Forwarded HTTP(s) requests from ALB to backend SEI application servers (API requests, UI traffic). Contains user credentials, session tokens and application payloads.",
+        "dataClassification": "confidential"
+      },
+      {
+        "id": "flow-seiserver-to-rds-primary",
+        "source": "seiserver-asg",
+        "destination": "rds-primary",
+        "description": "Database queries and transactional data writes/reads between application servers and primary RDS (user records, case data, state changes).",
+        "dataClassification": "restricted"
+      },
+      {
+        "id": "flow-rds-primary-to-rds-secondary",
+        "source": "rds-primary",
+        "destination": "rds-secondary",
+        "description": "Asynchronous (or synchronous depending on config) database replication traffic replicating data from primary to secondary for HA.",
+        "dataClassification": "restricted"
+      },
+      {
+        "id": "flow-seiserver-to-elasticache",
+        "source": "seiserver-asg",
+        "destination": "elasticache",
+        "description": "Cache get/put operations from application servers to ElastiCache (session data, computed objects).",
+        "dataClassification": "internal"
+      },
+      {
+        "id": "flow-seiserver-to-efs",
+        "source": "seiserver-asg",
+        "destination": "efs",
+        "description": "File reads/writes of shared attachments and documents to EFS from application servers (uploads, downloads, document storage).",
+        "dataClassification": "restricted"
+      },
+      {
+        "id": "flow-seiserver-to-solr",
+        "source": "seiserver-asg",
+        "destination": "solr-asg",
+        "description": "Indexing requests and search queries between application servers and Solr nodes (documents, metadata, search queries).",
+        "dataClassification": "internal"
+      },
+      {
+        "id": "flow-seiserver-to-ses",
+        "source": "seiserver-asg",
+        "destination": "ses",
+        "description": "Outbound system and user emails (password resets, notifications) sent via Amazon SES. Contains user email addresses and potentially sensitive content.",
+        "dataClassification": "confidential"
+      },
+      {
+        "id": "flow-seiserver-to-cloudwatch",
+        "source": "seiserver-asg",
+        "destination": "cloudwatch",
+        "description": "Application logs, metrics and custom metrics transmitted to CloudWatch for monitoring and alerting.",
+        "dataClassification": "internal"
+      },
+      {
+        "id": "flow-aws-services-to-cloudtrail",
+        "source": "vpc",
+        "destination": "aws-cloudtrail",
+        "description": "AWS API activity and management events captured and stored by CloudTrail (control-plane logs for ALB, EC2, RDS, etc.). Diagram shows CloudTrail as external service that records events.",
+        "dataClassification": "internal"
+      },
+      {
+        "id": "flow-rds-to-aws-backup",
+        "source": "rds-primary",
+        "destination": "aws-backup",
+        "description": "Scheduled snapshot and backup data of RDS (and possibly EFS) sent to AWS Backup for retention. Backups are encrypted with KMS keys.",
+        "dataClassification": "restricted"
+      },
+      {
+        "id": "flow-kms-to-services",
+        "source": "aws-kms",
+        "destination": "rds-primary",
+        "description": "KMS provides encryption/decryption services and key access for RDS, EFS and backups (control-plane cryptographic operations).",
+        "dataClassification": "restricted"
+      },
+      {
+        "id": "flow-cloudwatch-to-ops",
+        "source": "cloudwatch",
+        "destination": "users-sei",
+        "description": "Operational alerts/notifications sent to administrators (not direct user traffic). Could include alarm details and diagnostic URLs.",
+        "dataClassification": "internal"
+      }
+    ],
+    "trustBoundaries": [
+      {
+        "id": "boundary-internet-to-edge",
+        "name": "Internet -> Edge (CloudFront/WAF) Boundary",
+        "description": "Boundary between untrusted external Internet users and edge defenses (AWS Shield, CloudFront, WAF). HTTP(S) requests cross this boundary and are subject to DDoS and WAF protections.",
+        "components": [
+          "users-sei",
+          "aws-shield",
+          "cloudfront",
+          "aws-waf"
+        ]
+      },
+      {
+        "id": "boundary-edge-to-vpc",
+        "name": "Edge -> VPC (Public ALB) Boundary",
+        "description": "Boundary where edge services (CloudFront/WAF) hand traffic to the VPC public facing ALB. This is the ingress point into the customer's VPC and separates DMZ from edge.",
+        "components": [
+          "cloudfront",
+          "aws-waf",
+          "alb",
+          "vpc"
+        ]
+      },
+      {
+        "id": "boundary-public-to-private-subnets",
+        "name": "Public Subnets -> Private Subnets Boundary",
+        "description": "Network trust boundary between public subnets (ALB) and private subnets (application servers, databases, caches). Sensitive data and back-end services reside in private subnets.",
+        "components": [
+          "alb",
+          "seiserver-asg",
+          "rds-primary",
+          "elasticache",
+          "efs",
+          "solr-asg"
+        ]
+      },
+      {
+        "id": "boundary-internal-to-aws-managed-services",
+        "name": "Internal -> AWS Managed Services Boundary",
+        "description": "Boundary between the customer's VPC/internal resources and AWS managed external services (KMS, CloudTrail, Backup, CloudWatch, SES). Control and telemetry data cross to external AWS services.",
+        "components": [
+          "vpc",
+          "aws-kms",
+          "aws-cloudtrail",
+          "aws-backup",
+          "cloudwatch",
+          "ses"
+        ]
+      }
+    ],
+    "execution_time": 80.55846381187439
+  }
+}

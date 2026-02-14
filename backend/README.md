@@ -62,7 +62,7 @@ Acesse a documentação interativa em http://localhost:8080/docs
 ## Estrutura do Projeto
 
 ```
-architecture-analyzer/
+architecture-analyzer/backend/
 ├── .env
 ├── .env.template
 ├── .git/
