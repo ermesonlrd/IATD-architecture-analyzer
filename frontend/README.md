@@ -8,24 +8,24 @@ curl https://mise.run | sh
 
 ### Instalando as dependências do projeto
 
-Histórico de comandos executados (não precisa executar novamente, basta o mise install)
+Histórico de comandos executados (não precisa executar novamente, basta mise install & pnpm install):
 ```bash
 # mise use node@24
 # mise use pnpm
 # npx create-next-app@latest
-# cd architecture-analyser
+# cd frontend
 # pnpm install react-bootstrap bootstrap
 ```
 
 Instalando todas as dependências.
 ```bash
 mise install
+pnpm install
 ```
 
 ### Rodando o projeto
 
 ```bash
-cd architecture-analyser
 pnpm next dev
 pnpm run dev
 ```

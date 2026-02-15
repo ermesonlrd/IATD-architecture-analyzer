@@ -1,0 +1,17 @@
+[tools]
+# tools necessários para o projeto, como versões de Node.js, Python, etc.
+
+[env]
+BACKEND_PORT=8080
+
+[tasks]
+# Backend
+backend-install = "cd backend && uv sync"
+backend-dev = "cd backend && uv run uvicorn app.main:app --reload --port $BACKEND_PORT"
+
+# Frontend com pnpm
+frontend-install = "cd frontend && mise install && pnpm install"
+frontend-dev = "cd frontend && pnpm dev"
+frontend-build = "cd frontend && pnpm build"
+
+install = "mise run backend-install && mise run frontend-install"
