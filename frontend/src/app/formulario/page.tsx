@@ -12,7 +12,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
 // Services e Actions
-import { analyzeJsonAction } from '@/features/system-analyzer/actions/analyze';
+import { analyzeFileAction } from '@/features/system-analyzer/actions/analyze';
 import type { ActionState } from '@/features/system-analyzer/types';
 
 // Componentes
@@ -27,12 +27,12 @@ const initialState: ActionState = {
 };
 
 
-export default function JsonAnalyzerPage() {
+export default function AnalyzeFormPage() {
   // useActionState retorna:
   // state: o valor retornado pela action (inicialmente initialState)
   // formAction: a função para ligar no <form action={...}>
   // isPending: booleano automático indicando se a action está rodando
-  const [state, formAction, isPending] = useActionState(analyzeJsonAction, initialState);
+  const [state, formAction, isPending] = useActionState(analyzeFileAction, initialState);
 
   return (
     <Container className="mt-2">

@@ -2,7 +2,7 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Badge from 'react-bootstrap/Badge';
-import { getSystemHealth } from '@/services/api/system-analyzer/health';
+import { getSystemHealth } from '@/features/system-analyzer/services/health';
 
 // A página é async para permitir o fetch direto no servidor (RSC)
 export default async function PageHealth() {

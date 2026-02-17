@@ -1,32 +1,56 @@
-export interface AnalysisData {
+export interface AnalysisStructure {
   file_name: string;
   content_type: string;
   file_size: number;
-  architecture?: {
-    components?: SystemComponentData[];
-    assets?: SystemAssetData[];
-  };
+  architecture?: SystemArchitectureStructure;
   [key: string]: unknown;
 }
 
 export type ActionState = {
   success: boolean;
   message?: string;
-  data?: AnalysisData | null;
+  data?: AnalysisStructure | null;
 };
 
-export interface SystemAssetData {
+export interface SystemAssetStructure {
   id: string;
   name: string;
   description: string;
-  sensitivity: 'high' | 'medium' | 'low' | string;
+  sensitivity: "high" | "medium" | "low" | string;
 }
 
-export interface SystemComponentData {
-    id: string;
-    name: string;
-    type: string;
-    description: string;
-    assets: string[];
-    trustLevel: string;
+export interface SystemComponentStructure {
+  id: string;
+  name: string;
+  type: string;
+  description: string;
+  assets: string[];
+  trustLevel: string;
+}
+
+export interface SystemDataFlowStructure {
+  id: string;
+  source: string;
+  destination: string;
+  description: string;
+  dataClassification:
+    | "public"
+    | "internal"
+    | "confidential"
+    | "restricted"
+    | string;
+}
+
+export interface SystemTrustBoundaryStructure {
+  id: string;
+  name: string;
+  description: string;
+  components: string[];
+}
+
+export interface SystemArchitectureStructure {
+  components?: SystemComponentStructure[];
+  assets?: SystemAssetStructure[];
+  dataFlows?: SystemDataFlowStructure[];
+  trustBoundaries?: SystemTrustBoundaryStructure[];
 }
