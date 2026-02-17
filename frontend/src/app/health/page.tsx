@@ -2,16 +2,11 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Badge from 'react-bootstrap/Badge';
+import { getSystemHealth } from '@/services/api/system-analyzer/health';
 
 // A página é async para permitir o fetch direto no servidor (RSC)
 export default async function PageHealth() {
-  // O fetch ocorre no servidor.
-  // 'no-store' garante que os dados sejam sempre frescos e não cacheados.
-  const data = await fetch('http://localhost:8080/api/v1/health/', {
-    cache: 'no-store' 
-  });
-  
-  const status = await data.json();
+  const status = await getSystemHealth();
 
   return (
     <Container className="mt-3">

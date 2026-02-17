@@ -14,8 +14,7 @@ export default function AppHeader() {
                 <Navbar.Toggle aria-controls="basic-navbar-nav" />
                 <Navbar.Collapse id="basic-navbar-nav">
                     <Nav className="me-auto">
-                        {/* O atributo 'as={Link}' faz o Bootstrap usar o roteamento do Next */}
-                        <Nav.Link as={Link} href="/">Início</Nav.Link>
+                        {/* O atributo 'as={Link}' faz o Bootstrap usar o roteamento do Next */}                        
                         <Nav.Link as={Link} href="/formulario">Analisar imagem</Nav.Link>
                         <Nav.Link as={Link} href="/health">Health check</Nav.Link>
                     </Nav>

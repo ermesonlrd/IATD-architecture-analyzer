@@ -3,6 +3,7 @@
 
 [env]
 BACKEND_PORT=8080
+API_BASE_URL="http://localhost:8080"
 
 [tasks]
 # Backend
@@ -15,3 +16,5 @@ frontend-dev = "cd frontend && pnpm dev"
 frontend-build = "cd frontend && pnpm build"
 
 install = "mise run backend-install && mise run frontend-install"
+dev = "mise run backend-dev & mise run frontend-dev"
+

@@ -1,72 +1,101 @@
-'use client';
+'use client'; // Obrigatório para formulários interativos e hooks
 
-import { useState } from 'react';
-// Importação otimizada: traz apenas os componentes necessários [1]
+// React e Hooks
+import { useActionState } from 'react'; // Hook do React 19 / Next.js 15+
+// Componentes Bootstrap
 import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 import Alert from 'react-bootstrap/Alert';
+import Spinner from 'react-bootstrap/Spinner';
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
 
-export default function PaginaFormulario() {
-  // Estado para armazenar o arquivo selecionado
-  const [arquivo, setArquivo] = useState<File | null>(null);
-  const [mensagem, setMensagem] = useState<string>('');
+// Services e Actions
+import { analyzeJsonAction } from '@/features/system-analyzer/actions/analyze';
+import type { ActionState } from '@/features/system-analyzer/types';
 
-  // Manipulador para quando o arquivo é alterado
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      setArquivo(e.target.files[0]);
-    }
-  };
+// Componentes
+import AnalysisResultDisplay from '@/features/system-analyzer/components/AnalysisResultDisplay';
 
-  // Manipulador de envio do formulário [2]
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); // Previne o recarregamento da página
 
-    if (!arquivo) {
-      setMensagem('Por favor, selecione um arquivo.');
-      return;
-    }
+// Estado inicial antes da primeira submissão
+const initialState: ActionState = {
+  success: false,
+  message: '',
+  data: null
+};
 
-    // Aqui você integraria com uma Server Action ou API Route para upload
-    // Ex: uploadFile(arquivo);
-    setMensagem(`Arquivo "${arquivo.name}" pronto para envio!`);
-  };
+
+export default function JsonAnalyzerPage() {
+  // useActionState retorna:
+  // state: o valor retornado pela action (inicialmente initialState)
+  // formAction: a função para ligar no <form action={...}>
+  // isPending: booleano automático indicando se a action está rodando
+  const [state, formAction, isPending] = useActionState(analyzeJsonAction, initialState);
 
   return (
     <Container className="mt-2">
       <Row className="justify-content-md-center">
         <Col md={6}>
-          <h2 className="mb-4">Upload de Arquivo</h2>
-          
-          {mensagem && (
-            <Alert variant="info" onClose={() => setMensagem('')} dismissible>
-              {mensagem}
-            </Alert>
-          )}
+          <h1 className="h2 text-center">Análise de ameaças</h1>
+          <p className="text-muted text-center">Análise de ameaças utilizando a metodologia STRIDE.</p>
 
-          <Form onSubmit={handleSubmit}>
-            {/* Campo de Arquivo Estilizado pelo Bootstrap */}
-            <Form.Group className="mb-3" controlId="formArquivo">
-              <Form.Label>Selecione o arquivo</Form.Label>
-              <Form.Control 
-                type="file" 
-                onChange={handleFileChange}
-                accept=".pdf,.jpg,.png"
+          {/* Exibe erro se houver (vindo do estado da action) */}
+          {!state.success && state.message && (
+            <Alert variant="danger">
+              {state.message}
+            </Alert>
+          )}        
+          <Form action={formAction}>
+            <Form.Group className="mb-3" controlId="formFile">
+              <Form.Label>Arquivo</Form.Label>
+              <Form.Control
+                type="file"
+                required
+                name="file"
+                // isInvalid={!!errors.file}
+                accept=".pdf,.jpg,.png,.json,application/json"
               />
               <Form.Text className="text-muted">
-                Formatos aceitos: PDF, JPG, PNG.
+                Selecione o arquivo com a arquitetura da solução. Formatos aceitos: PDF, JPG, PNG ou JSON.
               </Form.Text>
+              <Form.Control.Feedback type="invalid">
+                {/* {errors.file} */}
+              </Form.Control.Feedback>
             </Form.Group>
 
-            <div className="d-grid gap-2">
-              <Button variant="primary" type="submit" size="lg">
-                Enviar Arquivo
+            {/* Botão de Envio com Estado de Loading */}
+            <div className="d-grid gap-2 mb-4">
+              {/* O isPending desabilita o botão automaticamente durante o envio */}
+              <Button variant="primary" type="submit" disabled={isPending} size="lg">
+                {isPending ? (
+                  <>
+                    <Spinner
+                      as="span"
+                      animation="border"
+                      size="sm"
+                      role="status"
+                      aria-hidden="true"
+                      className="me-2"
+                    />
+                    Processando...
+                  </>
+                ) : (
+                  'Enviar para Análise'
+                )}
               </Button>
             </div>
           </Form>
+          </Col>
+      </Row>
+      <Row>
+        <Col>
+          <>
+            {state.success && state.data && (
+              <AnalysisResultDisplay data={state.data} />
+            )}
+          </>
         </Col>
       </Row>
     </Container>
