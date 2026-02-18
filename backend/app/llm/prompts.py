@@ -171,9 +171,16 @@ USER_THREAT_MODELING_PROMPT = """
 Return the two reports on JSON format bellow:
 
 ```
-{ "ThreatModelingReport" : "Your detailed STRIDE analysis report goes here.",
- ""STRIDEThreatReport" : "Your structured table of threats goes here, formatted as a JSON array of objects with the specified columns." }
+{ "threatModelingReport" : "Your detailed STRIDE analysis report goes here.",
+ "strideThreatReport" : "Your structured table of threats goes here, formatted as a JSON array of objects with the specified columns." }
 ```
+Then, include the translation for the pt-BR localization in the structure below:
+
+```
+{ "threatModelingReportTranslated" : "The same content as threatModelingReport, but translated to localization pt-BR.",
+ "strideThreatReportTranslated" : "The same content as strideThreatReport, but translated to localization pt-BR." }
+```
+Translate only de values, not the keys, ids or technology names.
 
 Below is the architecture JSON file to analyze:
 

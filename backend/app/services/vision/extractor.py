@@ -10,5 +10,5 @@ def extract_architecture(image: bytes) -> dict:
                                 image=image)
     execution_time = time.time() - start_time
     json_content = json.loads(content)
-    json_content["execution_time"] = execution_time
+    json_content["executionTime"] = execution_time
     return json_content   

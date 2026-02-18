@@ -13,13 +13,13 @@ router = APIRouter()
 
 
 class AnalysisResponse(BaseModel):
-    file_name: str
-    content_type: str
-    file_size: str
+    fileName: str
+    contentType: str
+    fileSize: str
     architecture: ArchitectureModel | dict | Any
-    threat_reports: dict | Any
-    extract_architecture_execution_time: Optional[float] = Field(default=None)
-    threat_modeling_execution_time: float
+    threatReports: dict | Any
+    extractArchitectureExecutionTime: Optional[float] = Field(default=None)
+    threatModelingExecutionTime: float
 
 
 def build_response(
@@ -31,13 +31,13 @@ def build_response(
 ) -> AnalysisResponse:
     """Objeto de resposta padrão."""
     return AnalysisResponse(
-        file_name=file.filename or "unknown",
-        content_type=file.content_type or "application/octet-stream",
-        file_size=formatted_size,
+        fileName=file.filename or "unknown",
+        contentType=file.content_type or "application/octet-stream",
+        fileSize=formatted_size,
         architecture=architecture,
-        threat_reports=threat_reports,
-        extract_architecture_execution_time=extraction_time,
-        threat_modeling_execution_time=threat_reports.get("execution_time", 0.0),
+        threatReports=threat_reports,
+        extractArchitectureExecutionTime=extraction_time,
+        threatModelingExecutionTime=threat_reports.get("executionTime", 0.0),
     )
 
 
@@ -62,7 +62,7 @@ async def analyze_image(file: UploadFile = File(...)):
             formatted_size=file_size_str,
             architecture=normalized_architecture,
             threat_reports=threat_reports,
-            extraction_time=raw_architecture.get("execution_time"),
+            extraction_time=raw_architecture.get("executionTime"),
         )
 
     except Exception as e:
