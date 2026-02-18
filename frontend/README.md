@@ -15,6 +15,7 @@ Histórico de comandos executados (não precisa executar novamente, basta mise i
 # npx create-next-app@latest
 # cd frontend
 # pnpm install react-bootstrap bootstrap
+# pnpm install react-markdown
 ```
 
 Instalando todas as dependências.

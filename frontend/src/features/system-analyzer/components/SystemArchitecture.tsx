@@ -30,6 +30,7 @@ export default function SystemArchitecture({ data }: SystemArchitectureProps) {
   const assetsSize: number = assets.length;
   const dataFlowsSize: number = dataFlows.length;
   const trustBoundariesSize: number = trustBoundaries.length;
+  const extractExecutionTime: number = data.extractExecutionTime || 0;
 
   return (
     <>

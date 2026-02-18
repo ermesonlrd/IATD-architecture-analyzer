@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Row, Col, Nav } from "react-bootstrap";
+import { Row, Col, Nav, Tab, Tabs } from "react-bootstrap";
 // Componentes e Tipos
 import SystemArchitecture from "@/features/system-analyzer/components/SystemArchitecture";
+import ThreatReports from "@/features/system-analyzer/components/ThreatReports";
 import {
   AnalysisStructure,
   SystemArchitectureStructure,
+  ThreatReportsStructure,
 } from "@/features/system-analyzer/types";
 
 interface AnalysisResultDisplayProps {
@@ -16,11 +18,11 @@ interface AnalysisResultDisplayProps {
 export default function AnalysisResultDisplay({
   data,
 }: AnalysisResultDisplayProps) {
-  // Estado para controlar a visualização ativa ('visual' ou 'json')
-  const [viewMode, setViewMode] = useState<"visual" | "json">("visual");
+  const [viewMode, setViewMode] = useState("report");
 
   const architecture: SystemArchitectureStructure | null =
     data.architecture || null;
+  const threatReports: ThreatReportsStructure | null = data.threatReports || null;  
 
   return (
     <>
@@ -28,52 +30,39 @@ export default function AnalysisResultDisplay({
         <Col>
           <strong>Arquivo original</strong>
           <br />
-          {data.file_name}
+          {data.fileName}
         </Col>
         <Col>
           <strong>Content Type</strong>
           <br />
-          {data.content_type}
+          {data.contentType}
         </Col>
         <Col>
           <strong>Tamanho do arquivo</strong>
           <br />
-          {data.file_size}
+          {data.fileSize}
         </Col>
       </Row>
-      <Nav variant="tabs" defaultActiveKey="/home">
-        <Nav.Item>
-          <Nav.Link
-            eventKey="visual"
-            active={viewMode === "visual"}
-            onClick={() => setViewMode("visual")}
-          >
-            Arquitetura extraída
-          </Nav.Link>
-        </Nav.Item>
-        <Nav.Item>
-          <Nav.Link
-            eventKey="json"
-            active={viewMode === "json"}
-            onClick={() => setViewMode("json")}
-          >
-            Developed Mode (JSON)
-          </Nav.Link>
-        </Nav.Item>
-      </Nav>
-
-      {/* Renderização Condicional baseada no estado viewMode */}
-      {viewMode === "visual" ? (
-        <div className="mt-3">
+      <Tabs
+        id="tabs-view-mode"
+        activeKey={viewMode}
+        onSelect={(k) =>
+          k && setViewMode(k)
+        }
+        className="mb-3"
+      >
+        <Tab eventKey="report" title="Relatórios de Ameaças">
+          {threatReports && <ThreatReports data={threatReports} />}
+        </Tab>
+        <Tab eventKey="architecture" title="Arquitetura extraída">
           {architecture && <SystemArchitecture data={architecture} />}
-        </div>
-      ) : (
-        <div className="bg-light mt-3 p-3 rounded border">
+        </Tab>
+        <Tab eventKey="json" title="Developed Mode (JSON)">
           <pre style={{ margin: 0, fontSize: "0.85rem" }}>
             <code>{JSON.stringify(data, null, 2)}</code>
           </pre>
-        </div>
-      )}
+        </Tab>
+      </Tabs>
     </>
   );
 }

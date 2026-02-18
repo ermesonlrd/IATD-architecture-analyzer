@@ -1,8 +1,9 @@
 export interface AnalysisStructure {
-  file_name: string;
-  content_type: string;
-  file_size: number;
+  fileName: string;
+  contentType: string;
+  fileSize: number;
   architecture?: SystemArchitectureStructure;
+  threatReports?: ThreatReportsStructure;
   [key: string]: unknown;
 }
 
@@ -53,4 +54,11 @@ export interface SystemArchitectureStructure {
   assets?: SystemAssetStructure[];
   dataFlows?: SystemDataFlowStructure[];
   trustBoundaries?: SystemTrustBoundaryStructure[];
+}
+
+export interface ThreatReportsStructure {
+  threatModelingReport?: string;
+  strideThreatReport?: string;
+  threatModelingReportTranslated?: string;
+  strideThreatReportTranslated?: string;
 }
