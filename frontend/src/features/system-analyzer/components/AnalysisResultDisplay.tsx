@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Row, Col, Nav, Tab, Tabs } from "react-bootstrap";
+import { Row, Col, Tab, Tabs } from "react-bootstrap";
 // Componentes e Tipos
 import SystemArchitecture from "@/features/system-analyzer/components/SystemArchitecture";
 import ThreatReports from "@/features/system-analyzer/components/ThreatReports";
@@ -23,6 +23,8 @@ export default function AnalysisResultDisplay({
   const architecture: SystemArchitectureStructure | null =
     data.architecture || null;
   const threatReports: ThreatReportsStructure | null = data.threatReports || null;  
+  const architectureExecutionTime: number = data.extractArchitectureExecutionTime || 0;
+  const threatModelingExecutionTime: number = data.threatModelingExecutionTime || 0;
 
   return (
     <>
@@ -52,12 +54,18 @@ export default function AnalysisResultDisplay({
         className="mb-3"
       >
         <Tab eventKey="report" title="Relatórios de Ameaças">
+          <p className="mb-3">
+          Tempo de execução: {threatModelingExecutionTime.toFixed(2)} segundos
+          </p>          
           {threatReports && <ThreatReports data={threatReports} />}
         </Tab>
         <Tab eventKey="architecture" title="Arquitetura extraída">
+          <p className="mb-3">
+          Tempo de execução: {architectureExecutionTime.toFixed(2)} segundos
+          </p>          
           {architecture && <SystemArchitecture data={architecture} />}
         </Tab>
-        <Tab eventKey="json" title="Developed Mode (JSON)">
+        <Tab eventKey="json" title="JSON">
           <pre style={{ margin: 0, fontSize: "0.85rem" }}>
             <code>{JSON.stringify(data, null, 2)}</code>
           </pre>

@@ -1,5 +1,6 @@
 [tools]
-# tools necessários para o projeto, como versões de Node.js, Python, etc.
+node = "24"
+pnpm = "latest"
 
 [env]
 BACKEND_PORT=8080

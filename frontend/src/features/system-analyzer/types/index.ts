@@ -4,6 +4,8 @@ export interface AnalysisStructure {
   fileSize: number;
   architecture?: SystemArchitectureStructure;
   threatReports?: ThreatReportsStructure;
+  extractArchitectureExecutionTime?: number;
+  threatModelingExecutionTime?: number;
   [key: string]: unknown;
 }
 
@@ -58,7 +60,17 @@ export interface SystemArchitectureStructure {
 
 export interface ThreatReportsStructure {
   threatModelingReport?: string;
-  strideThreatReport?: string;
+  strideThreatReport?: ThreatReportEntryStructure[];
   threatModelingReportTranslated?: string;
-  strideThreatReportTranslated?: string;
+  strideThreatReportTranslated?: ThreatReportEntryStructure[];
+}
+
+export interface ThreatReportEntryStructure {
+  id: string;
+  affectedElements: string[];
+  strideCategory: string;
+  threatDescription: string;
+  impact: string;
+  proposedMitigation: string;
+  notes?: string;
 }
