@@ -30,13 +30,13 @@ export default function ThreatReports({ data }: ThreatReportsProps) {
               <Table striped hover>
                 <thead>
                   <tr>
-                    <th>id</th>
-                    <th>affectedElements</th>
-                    <th>strideCategory</th>
-                    <th>threatDescription</th>
-                    <th>impact</th>
-                    <th>proposedMitigation</th>
-                    <th>notes</th>
+                    <th>ID</th>
+                    <th>Elementos afetados</th>
+                    <th>Categoria STRIDE</th>
+                    <th>Descrição da ameaça</th>
+                    <th>Impacto</th>
+                    <th>Mitigação proposta</th>
+                    <th>Notas</th>
                   </tr>
                 </thead>
                 <tbody>

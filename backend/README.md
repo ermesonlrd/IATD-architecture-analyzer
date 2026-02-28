@@ -47,7 +47,8 @@ Preencha as chaves de API e modelo conforme necessário.
 Apenas se for rodar um modelo localmente com Ollama.
 ```bash
 ollama list
-ollama pull llava:7b
+ollama pull qwen2.5vl:3b
+ollama pull qwen2.5vl:7b
 ```
 
 Ver [MODELOS.md](MODELOS.md) para detalhes dos modelos disponíveis.
