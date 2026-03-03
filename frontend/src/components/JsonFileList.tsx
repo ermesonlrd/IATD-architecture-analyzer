@@ -58,9 +58,9 @@ export default function JsonFileList({ files, onDownload, onRemove, onClearAll }
               <button
                 className="btn btn-outline-primary btn-sm"
                 onClick={() => onDownload(file)}
-                title="Download"
+                title="Download (JSON)"
               >
-                ⬇
+                ⬇ JSON
               </button>
               <button
                 className="btn btn-outline-danger btn-sm"

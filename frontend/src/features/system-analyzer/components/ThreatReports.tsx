@@ -1,4 +1,4 @@
-"use client";
+// "use client";
 
 import Markdown from "react-markdown";
 // Tipos e interfaces

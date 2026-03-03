@@ -58,7 +58,7 @@ export function useJsonStorage() {
     a.href = url;
     a.download = file.name.endsWith(".json") ? file.name : `${file.name}.json`;
     a.click();
-    URL.revokeObjectURL(url);
+    URL.revokeObjectURL(url);    
   }, []);
 
   const clearAll = useCallback(() => {
