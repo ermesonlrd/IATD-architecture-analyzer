@@ -39,10 +39,10 @@ export default function SystemArchitecture({ data }: SystemArchitectureProps) {
             <Accordion defaultActiveKey="0">
               {components && (
                 <Accordion.Item eventKey="0">
-                  <Accordion.Header>
+                  <Accordion.Header id="components-header">
                     Componentes <Badge>{componentsSize}</Badge>
                   </Accordion.Header>
-                  <Accordion.Body>
+                  <Accordion.Body id="components-body">
                     <Row className="g-3">
                       {Object.entries(components).map(([key, value]) => (
                         <Col md={6} key={key}>
@@ -55,10 +55,10 @@ export default function SystemArchitecture({ data }: SystemArchitectureProps) {
               )}
               {assets && (
                 <Accordion.Item eventKey="1">
-                  <Accordion.Header>
+                  <Accordion.Header id="assets-header">
                     Recursos (Assets) <Badge>{assetsSize}</Badge>
                   </Accordion.Header>
-                  <Accordion.Body>
+                  <Accordion.Body id="assets-body">
                     <Row className="g-3">
                       {Object.entries(assets).map(([key, value]) => (
                         <Col md={6} key={key}>
@@ -71,10 +71,10 @@ export default function SystemArchitecture({ data }: SystemArchitectureProps) {
               )}
               {dataFlows && (
                 <Accordion.Item eventKey="2">
-                  <Accordion.Header>
+                  <Accordion.Header id="data-flows-header">
                     Fluxo de dados (Data Flow) <Badge>{dataFlowsSize}</Badge>
                   </Accordion.Header>
-                  <Accordion.Body>
+                  <Accordion.Body id="data-flows-body">
                     <Row className="g-3">
                       {Object.entries(dataFlows).map(([key, value]) => (
                         <Col md={6} key={key}>
@@ -87,11 +87,11 @@ export default function SystemArchitecture({ data }: SystemArchitectureProps) {
               )}
               {trustBoundaries && (
                 <Accordion.Item eventKey="3">
-                  <Accordion.Header>
+                  <Accordion.Header id="trust-boundaries-header">
                     Fronteiras de confiança (Trust Boundaries){" "}
                     <Badge>{trustBoundariesSize}</Badge>
                   </Accordion.Header>
-                  <Accordion.Body>
+                  <Accordion.Body id="trust-boundaries-body">
                     <Row className="g-3">
                       {Object.entries(trustBoundaries).map(([key, value]) => (
                         <Col md={6} key={key}>

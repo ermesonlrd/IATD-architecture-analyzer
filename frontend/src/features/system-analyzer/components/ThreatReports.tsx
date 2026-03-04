@@ -13,9 +13,9 @@ export default function ThreatReports({ data }: ThreatReportsProps) {
   const threatReports: ThreatReportsStructure = data || {};
 
   return (
-    <>
+    <div>
       {data && (
-        <>
+        <div id="analysis-result">
           <Row className="mb-4">
             <Col>
               <Markdown>
@@ -58,8 +58,8 @@ export default function ThreatReports({ data }: ThreatReportsProps) {
               </Table>
             </Col>
           </Row>
-        </>
+        </div>
       )}
-    </>
+    </div>
   );
 }

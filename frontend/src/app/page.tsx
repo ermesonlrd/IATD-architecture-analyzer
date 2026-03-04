@@ -1,5 +1,5 @@
-import PaginaFormulario from "./formulario/page";
+import AnalysisPage from "./analysis/page";
 
 export default function Home() {
-  return <PaginaFormulario />;
+  return <AnalysisPage />;
 }
