@@ -168,19 +168,46 @@ Table requirements:
 """
 
 USER_THREAT_MODELING_PROMPT = """
-Return the two reports on JSON format bellow:
+Return the result as a single valid JSON object only (no markdown wrapper, no code fences), strictly compatible with this schema:
 
-```
-{ "threatModelingReport" : "Your detailed STRIDE analysis report goes here.",
- "strideThreatReport" : "Your structured table of threats goes here, formatted as a JSON array of objects with the specified columns." }
-```
-Then, include the translation for the pt-BR localization in the structure below:
+{
+  "threatReports": {
+    "threatModelingReport": "<Detailed STRIDE report in markdown string format>",
+    "strideThreatReport": [
+      {
+        "id": "THR-001",
+        "affectedElements": ["component-id-1", "asset-id-1", "flow-id-1"],
+        "strideCategory": "Spoofing|Tampering|Repudiation|Information Disclosure|Denial of Service|Elevation of Privilege",
+        "threatDescription": "<Attack scenario and technical details>",
+        "impact": "<Impact and severity>",
+        "proposedMitigation": "<Actionable technical mitigation>",
+        "notes": "<Optional additional context>"
+      }
+    ],
+    "threatModelingReportTranslated": "<Exact translation of threatModelingReport to pt-BR>",
+    "strideThreatReportTranslated": [
+      {
+        "id": "THR-001",
+        "affectedElements": ["component-id-1", "asset-id-1", "flow-id-1"],
+        "strideCategory": "Spoofing|Tampering|Repudiation|Information Disclosure|Denial of Service|Elevation of Privilege",
+        "threatDescription": "<pt-BR translation of threatDescription>",
+        "impact": "<pt-BR translation of impact>",
+        "proposedMitigation": "<pt-BR translation of proposedMitigation>",
+        "notes": "<pt-BR translation of notes or null>"
+      }
+    ]
+  }
+}
 
-```
-{ "threatModelingReportTranslated" : "The same content as threatModelingReport, but translated to localization pt-BR.",
- "strideThreatReportTranslated" : "The same content as strideThreatReport, but translated to localization pt-BR." }
-```
-Translate only de values, not the keys, ids or technology names.
+Critical formatting and content rules:
+- `strideThreatReport` and `strideThreatReportTranslated` must be JSON arrays of objects, not strings.
+- Keep the same number of threats and same threat IDs in both arrays.
+- Preserve `id`, `affectedElements`, keys, and technology names exactly (do not translate).
+- Translate only textual values to pt-BR in translated fields.
+- Use `null` for `notes` when there is no additional context.
+- Do not include trailing commas.
+- Prioritize high-impact threats first.
+- Keep descriptions specific and remediation-focused.
 
 Below is the architecture JSON file to analyze:
 

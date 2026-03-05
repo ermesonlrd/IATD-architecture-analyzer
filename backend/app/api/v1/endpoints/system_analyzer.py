@@ -8,6 +8,7 @@ from app.services.normalization.normalizer import normalize_architecture
 from app.services.stride.analyzer import threat_modeling
 from app.utils.upload_files import get_file_content_and_size
 from app.schemas import ArchitectureModel
+from app.config import settings
 
 router = APIRouter()
 
@@ -16,6 +17,7 @@ class AnalysisResponse(BaseModel):
     fileName: str
     contentType: str
     fileSize: str
+    model: str = Field(default=settings.OPENAI_MODEL)
     architecture: ArchitectureModel | dict | Any
     threatReports: dict | Any
     extractArchitectureExecutionTime: Optional[float] = Field(default=None)
@@ -61,7 +63,7 @@ async def analyze_image(file: UploadFile = File(...)):
             file=file,
             formatted_size=file_size_str,
             architecture=normalized_architecture,
-            threat_reports=threat_reports,
+            threat_reports=threat_reports.get("threatReports", threat_reports),
             extraction_time=raw_architecture.get("executionTime"),
         )
 
@@ -100,7 +102,7 @@ async def analyze_json(file: UploadFile = File(...)):
             file=file,
             formatted_size=file_size_str,
             architecture=normalized_architecture,
-            threat_reports=threat_reports,
+            threat_reports=threat_reports.get("threatReports", threat_reports),
         )
 
     except HTTPException:
