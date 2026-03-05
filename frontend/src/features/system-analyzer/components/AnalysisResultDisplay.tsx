@@ -48,6 +48,11 @@ export default function AnalysisResultDisplay({
             <br />
             {data.fileSize}
           </Col>
+          <Col>
+            <strong>Modelo</strong>
+            <br />
+            {data.model}
+          </Col>
         </Row>
       </div>
       <Tabs

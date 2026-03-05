@@ -2,6 +2,7 @@ export interface AnalysisStructure {
   fileName: string;
   contentType: string;
   fileSize: number;
+  model: string;
   architecture?: SystemArchitectureStructure;
   threatReports?: ThreatReportsStructure;
   extractArchitectureExecutionTime?: number;

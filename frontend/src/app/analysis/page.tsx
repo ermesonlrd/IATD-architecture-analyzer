@@ -49,7 +49,7 @@ export default function AnalysisPage() {
 
   const handleNewAnalysis = () => setShowNewAnalysis(true);
 
-  const shouldShowForm = state === initialState || showNewAnalysis;
+  const shouldShowForm = state === initialState || isPending || !state.success || showNewAnalysis;
 
   return (
     <Container className="mt-2" fluid>
