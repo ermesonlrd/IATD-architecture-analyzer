@@ -49,6 +49,11 @@ export function useJsonStorage() {
     setFiles(updated);
   }, []);
 
+  const getFileContent = useCallback((id: string): unknown | null => {
+    const file = getAll().find((f) => f.id === id);
+    return file?.data ?? null;
+  }, []);
+
   const downloadFile = useCallback((file: StoredFile) => {
     const blob = new Blob([JSON.stringify(file.data, null, 2)], {
       type: "application/json",
@@ -66,5 +71,13 @@ export function useJsonStorage() {
     setFiles([]);
   }, []);
 
-  return { files, addFile, removeFile, downloadFile, clearAll, refresh };
+  return {
+    files,
+    addFile,
+    removeFile,
+    getFileContent,
+    downloadFile,
+    clearAll,
+    refresh,
+  };
 }

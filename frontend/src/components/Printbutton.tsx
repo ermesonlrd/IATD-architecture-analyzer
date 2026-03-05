@@ -1,6 +1,7 @@
 "use client";
 
 import Button from "react-bootstrap/Button";
+import { BsPrinter } from "react-icons/bs";
 
 interface PrintButtonProps {
   contentIds: string[];
@@ -46,7 +47,7 @@ export default function PrintButton({
 
   return (
     <Button variant={variant} onClick={handlePrint}>
-      {label}
+      <BsPrinter /> {label}
     </Button>
   );
 }

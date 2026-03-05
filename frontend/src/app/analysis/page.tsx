@@ -7,14 +7,14 @@ import Button from "react-bootstrap/Button";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import { Nav } from "react-bootstrap";
+import { BsUpload } from "react-icons/bs";
 
 import { analyzeFileAction } from "@/features/system-analyzer/actions/analyze";
-import type { ActionState } from "@/features/system-analyzer/types";
+import type { ActionState, AnalysisStructure } from "@/features/system-analyzer/types";
 import AnalysisResultDisplay from "@/features/system-analyzer/components/AnalysisResultDisplay";
 import { useJsonStorage } from "@/lib/useJsonStorage";
 import AnalyzeForm from "@/components/AnalyzeForm";
 import PrintButton from "@/components/Printbutton";
-import Link from "next/link";
 
 const JsonFileList = dynamic(() => import("@/components/JsonFileList"), {
   ssr: false,
@@ -33,8 +33,9 @@ export default function AnalysisPage() {
   );
 
   const [showNewAnalysis, setShowNewAnalysis] = useState(false);
+  const [selectedData, setSelectedData] = useState<AnalysisStructure | null>(null);
 
-  const { files, addFile, removeFile, downloadFile, clearAll } =
+  const { files, addFile, removeFile, getFileContent, downloadFile, clearAll } =
     useJsonStorage();
 
   useEffect(() => {
@@ -47,9 +48,27 @@ export default function AnalysisPage() {
     }
   }, [isPending, state, addFile]);
 
-  const handleNewAnalysis = () => setShowNewAnalysis(true);
+  const handleNewAnalysis = () => {
+    setShowNewAnalysis(true);
+    setSelectedData(null);
+  };
 
-  const shouldShowForm = state === initialState || isPending || !state.success || showNewAnalysis;
+  const displayedData = selectedData ?? (state.success ? (state.data ?? null) : null);
+  const shouldShowForm = isPending || showNewAnalysis || !displayedData;
+
+  const isAnalysisStructure = (
+    value: unknown,
+  ): value is AnalysisStructure => {
+    return typeof value === "object" && value !== null;
+  };
+
+  const handleOnShow = (id: string) => {
+    const content = getFileContent(id);
+    if (isAnalysisStructure(content)) {
+      setSelectedData(content);
+      setShowNewAnalysis(false);
+    }
+  };
 
   return (
     <Container className="mt-2" fluid>
@@ -78,7 +97,7 @@ export default function AnalysisPage() {
                         variant="outline-primary"
                         onClick={handleNewAnalysis}
                       >
-                        Nova análise
+                        <BsUpload /> Nova análise
                       </Button>
                     </Nav.Link>
                   </Nav.Item>
@@ -106,8 +125,8 @@ export default function AnalysisPage() {
           </Row>
           <Row>
             <Col>
-              {state.success && state.data && (
-                <AnalysisResultDisplay data={state.data} />
+              {displayedData && (
+                <AnalysisResultDisplay data={displayedData} />
               )}
             </Col>
           </Row>
@@ -116,6 +135,7 @@ export default function AnalysisPage() {
           <h2 className="h3">Arquivos</h2>
           <JsonFileList
             files={files}
+            onShow={handleOnShow}
             onDownload={downloadFile}
             onRemove={removeFile}
             onClearAll={clearAll}

@@ -1,12 +1,16 @@
 "use client";
 
 import { StoredFile } from "@/lib/useJsonStorage";
+import { BsArrowDown } from "react-icons/bs";
+import { BsEye } from "react-icons/bs";
+import { BsFillTrashFill } from "react-icons/bs";
 
 interface JsonFileListProps {
   files: StoredFile[];
   onDownload: (file: StoredFile) => void;
   onRemove: (id: string) => void;
   onClearAll: () => void;
+  onShow: (id: string) => void;
 }
 
 function formatSize(bytes: number): string {
@@ -22,7 +26,7 @@ function formatDate(iso: string): string {
   });
 }
 
-export default function JsonFileList({ files, onDownload, onRemove, onClearAll }: JsonFileListProps) {
+export default function JsonFileList({ files, onDownload, onRemove, onClearAll, onShow }: JsonFileListProps) {
   if (files.length === 0) {
     return (
       <p className="text-muted text-center py-4 mb-0">
@@ -56,18 +60,25 @@ export default function JsonFileList({ files, onDownload, onRemove, onClearAll }
             </div>
             <div className="d-flex gap-1 flex-shrink-0">
               <button
+                className="btn btn-outline-success btn-sm"
+                onClick={() => onShow(file.id)}
+                title="Ver"
+              >
+                <BsEye /> Ver
+              </button>
+              <button
                 className="btn btn-outline-primary btn-sm"
                 onClick={() => onDownload(file)}
                 title="Download (JSON)"
               >
-                ⬇ JSON
+                <BsArrowDown /> JSON
               </button>
               <button
                 className="btn btn-outline-danger btn-sm"
                 onClick={() => onRemove(file.id)}
                 title="Apagar"
               >
-                ✕
+                <BsFillTrashFill /> Apagar
               </button>
             </div>
           </li>
