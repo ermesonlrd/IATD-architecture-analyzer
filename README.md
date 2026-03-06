@@ -8,7 +8,7 @@ Aplicação completa (backend + frontend) para análise de ameaças em arquitetu
 
 O projeto permite:
 
-- enviar uma imagem de arquitetura ou um JSON de arquitetura;
+- enviar uma imagem de arquitetura;
 - extrair e normalizar elementos arquiteturais;
 - executar threat modeling STRIDE com apoio de LLM;
 - exibir relatório técnico e tabela de ameaças no frontend;

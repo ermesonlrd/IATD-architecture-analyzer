@@ -32,11 +32,11 @@ export default function AnalyzeForm({
             type="file"
             required
             name="file"
-            accept=".pdf,.jpg,.png,.json,application/json"
+            accept=".png,.json,application/json"
           />
           <Form.Text className="text-muted">
             Selecione o arquivo com a arquitetura da solução. Formatos aceitos:
-            PDF, JPG, PNG ou JSON.
+            PNG ou JSON.
           </Form.Text>
         </Form.Group>
 

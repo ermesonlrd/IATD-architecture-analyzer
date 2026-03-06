@@ -1,6 +1,13 @@
 "use server";
 import { API_BASE_URL } from "@/lib/config";
 import type { ActionState } from "@/features/system-analyzer/types";
+import { Agent, setGlobalDispatcher } from "undici";
+
+setGlobalDispatcher(new Agent({
+  headersTimeout: 480_000,
+  bodyTimeout: 480_000,
+  connectTimeout: 480_000,
+}));
 
 const allowedImageMimeTypes: Record<string, string> = {
   ".png": "image/png",
@@ -24,6 +31,7 @@ function validateFile(file: File, mimeTypes: Record<string, string>): string | n
 }
 
 function handleError(error: unknown): ActionState {
+  console.log("Erro no backend:", error);
   if (error instanceof Error) return { success: false, message: error.message };
   return { success: false, message: "Erro desconhecido" };
 }
@@ -32,8 +40,8 @@ async function fetchBackend(endpoint: string, formData: FormData): Promise<Actio
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     method: "POST",
     body: formData,
-    cache: "no-store",
-  });
+    cache: "no-store",  
+  });  
 
   if (!response.ok) throw new Error(`Erro no backend: ${response.statusText}`);
 
