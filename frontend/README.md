@@ -25,6 +25,8 @@ Dependências complementares:
 	- remover itens individuais;
 	- limpar todos os arquivos salvos.
 
+![Componentes do frontend](../diagramas/C3_Componentes_Frontend.svg "Componentes do frontend")
+
 ## Instalação
 
 Instalação do `mise` (caso não esteja instalado):

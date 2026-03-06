@@ -1,0 +1,29 @@
+@startuml C4_Dinamico_Fluxo_Analise
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Dynamic.puml
+
+LAYOUT_TOP_DOWN()
+
+title C4 Dinamico - Fluxo de analise\nImagem de arquitetura -> modelagem de ameacas STRIDE
+
+Person(usuario, "Usuario Analista")
+Container(frontend, "Frontend", "Next.js")
+Container(backend, "Backend API", "FastAPI")
+Component(vision, "Vision Extractor", "app/services/vision/extractor.py")
+Component(normalizer, "Architecture Normalizer", "app/services/normalization/normalizer.py")
+Component(stride, "STRIDE Analyzer", "app/services/stride/analyzer.py")
+System_Ext(modeloIA, "API de Modelo de IA", "OpenAI/Ollama")
+System_Ext(storage, "LocalStorage", "Browser")
+
+Rel_D(usuario, frontend, "1. Envia imagem do diagrama")
+Rel_D(frontend, backend, "2. POST /api/v1/analyze-image")
+Rel_D(backend, vision, "3. Extrai arquitetura em JSON")
+Rel_D(vision, modeloIA, "4. Inferencia visual")
+Rel_D(backend, normalizer, "5. Normaliza para ArchitectureModel")
+Rel_D(backend, stride, "6. Inicia threat modeling")
+Rel_D(stride, modeloIA, "7. Gera relatorios STRIDE")
+Rel_D(backend, frontend, "8. Retorna resposta consolidada")
+Rel_D(frontend, storage, "9. Persiste analise no navegador")
+Rel_D(frontend, usuario, "10. Exibe arquitetura, fluxos e ameacas")
+
+SHOW_LEGEND()
+@enduml

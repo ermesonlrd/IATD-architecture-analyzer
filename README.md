@@ -14,6 +14,9 @@ O projeto permite:
 - exibir relatório técnico e tabela de ameaças no frontend;
 - salvar análises no navegador para reabertura e download posterior.
 
+![Visão geral da solução](diagramas/C1_Contexto_Solucao.svg "Visão geral da solução")
+![Arquitetura de containers](diagramas/C2_Containers_Solucao.svg "Arquitetura de containers")
+
 ---
 
 ## Stack principal
@@ -134,6 +137,8 @@ pnpm run dev
 6. A API retorna resposta consolidada com metadados, arquitetura, relatórios e tempos de execução.
 7. O frontend exibe em `AnalysisResultDisplay` e salva no `localStorage` via `useJsonStorage`.
 
+![Diagrama de fluxo detalhado](diagramas/C4_Dinamico_Fluxo_Analise.svg "Diagrama de fluxo detalhado")
+
 ---
 
 ## Destaque especial: prompts em `backend/app/llm/prompts.py`
@@ -163,16 +168,6 @@ Os prompts são parte central do comportamento do sistema, pois controlam a estr
 	- força consistência entre relatório original e versão traduzida para pt-BR.
 
 Em resumo, `prompts.py` estabelece um contrato de entrada/saída para reduzir ambiguidade e facilitar consumo no frontend.
-
----
-
-## Resumo do frontend
-
-1. Usuário envia arquivo pela tela de análise.
-2. `analyzeFileAction` executa chamada ao backend.
-3. Resultado é exibido no `AnalysisResultDisplay`.
-4. Arquivo de análise é armazenado no navegador.
-5. Lista de arquivos permite reabrir, baixar, remover e limpar análises.
 
 ---
 

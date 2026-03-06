@@ -188,6 +188,8 @@ architecture-analyzer/backend/
 └── uv.lock
 ```
 
+![Componentes do backend](../diagramas/C3_Componentes_Backend.svg "Componentes do backend")
+
 # Referências
 - https://github.com/yacwagh/arrows
 - https://developers.openai.com/api/docs/guides/structured-outputs

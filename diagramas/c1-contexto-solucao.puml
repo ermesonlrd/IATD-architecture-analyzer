@@ -1,0 +1,22 @@
+@startuml C1_Contexto_Solucao
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_LEFT_RIGHT()
+
+title C1 - Diagrama de Contexto\nAnalisador de Arquitetura com IA para STRIDE a partir de imagem
+
+Person(usuario, "Usuario Analista", "Engenharia/Seguranca que envia diagrama e interpreta o resultado")
+
+System_Boundary(s1, "Analisador de Arquitetura") {
+  System(solucao, "Plataforma de Modelagem de Ameacas", "Next.js + FastAPI", "Recebe imagem de arquitetura e gera modelagem de ameacas STRIDE")
+}
+
+System_Ext(openai, "API de Modelo de IA", "OpenAI/Ollama", "Extracao de arquitetura e analise textual")
+System_Ext(storage, "Armazenamento Local", "Browser LocalStorage", "Persistencia local das analises")
+
+Rel(usuario, solucao, "Envia imagem/JSON e consulta relatorio de ameacas", "HTTPS")
+Rel(solucao, openai, "Executa extracao e threat modeling", "API HTTP")
+Rel(solucao, storage, "Salva e reabre analises", "Web Storage API")
+
+SHOW_LEGEND()
+@enduml

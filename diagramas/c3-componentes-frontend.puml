@@ -1,0 +1,29 @@
+@startuml C3_Componentes_Frontend
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+LAYOUT_LEFT_RIGHT()
+
+title C3 - Componentes do Frontend (Next.js)\nEntrada de diagrama e visualizacao de ameacas STRIDE
+
+Container_Boundary(frontend, "Frontend Web - Next.js") {
+  Component(page, "Pagina de Analise", "src/app/analysis/page.tsx", "Fluxo principal da tela")
+  Component(form, "AnalyzeForm", "src/components/AnalyzeForm.tsx", "Upload de imagem/JSON")
+  Component(action, "Analyze Action", "src/features/system-analyzer/actions/analyze.ts", "Chamada para endpoints de analise")
+  Component(result, "AnalysisResultDisplay", "src/features/system-analyzer/components/AnalysisResultDisplay.tsx", "Renderizacao de arquitetura e ameacas")
+  Component(domainViews, "Views de Dominio", "SystemArchitecture/SystemComponent/SystemDataFlow/ThreatReports", "Apresentacao estruturada dos achados")
+  Component(storageHook, "useJsonStorage", "src/lib/useJsonStorage.ts", "Persistencia local de analises")
+}
+
+Container_Ext(api, "Backend API", "FastAPI", "Analise de imagem/JSON e resposta consolidada")
+System_Ext(browserStorage, "LocalStorage", "Persistencia no navegador")
+
+Rel(page, form, "Compoe interface")
+Rel(form, action, "Submete arquivo")
+Rel(action, api, "POST /api/v1/analyze-image\nPOST /api/v1/analyze-json", "HTTPS/JSON")
+Rel(action, result, "Entrega resposta")
+Rel(result, domainViews, "Distribui secoes do relatorio")
+Rel(result, storageHook, "Salvar/Reabrir analises")
+Rel(storageHook, browserStorage, "Web Storage API")
+
+SHOW_LEGEND()
+@enduml

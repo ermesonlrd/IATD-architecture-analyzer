@@ -1,0 +1,36 @@
+@startuml C3_Componentes_Backend
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+LAYOUT_LEFT_RIGHT()
+
+title C3 - Componentes do Backend (FastAPI)\nModelagem STRIDE com extracao por visao
+
+Container_Boundary(backend, "Backend API - FastAPI") {
+  Component(router, "Router API v1", "app/api/v1/router.py", "Registra endpoints de health e analise")
+  Component(endpoint, "System Analyzer Endpoint", "app/api/v1/endpoints/system_analyzer.py", "Orquestra pipeline e monta AnalysisResponse")
+
+  Component(upload, "Upload Utils", "app/utils/upload_files.py", "Valida e prepara arquivo de entrada")
+  Component(vision, "Vision Extractor", "app/services/vision/extractor.py", "Extrai arquitetura em JSON a partir da imagem")
+  Component(normalizer, "Architecture Normalizer", "app/services/normalization/normalizer.py", "Normaliza para ArchitectureModel (Pydantic)")
+  Component(stride, "STRIDE Analyzer", "app/services/stride/analyzer.py", "Executa threat modeling e monta relatorios")
+
+  Component(llmClient, "LLM Client", "app/llm/client.py", "Integra com modelo de IA para visao e texto")
+  Component(prompts, "Prompt Templates", "app/llm/prompts.py", "Contrato de prompt e schema de saida")
+  Component(schemas, "Schemas", "app/schemas.py", "Modelos Pydantic de entrada/saida")
+}
+
+System_Ext(modeloIA, "API de Modelo de IA", "OpenAI/Ollama")
+
+Rel(router, endpoint, "Encaminha requisicao")
+Rel(endpoint, upload, "Processa arquivo")
+Rel(endpoint, vision, "Fluxo de imagem")
+Rel(endpoint, normalizer, "Valida e normaliza arquitetura")
+Rel(endpoint, stride, "Executa analise STRIDE")
+Rel(vision, llmClient, "call_vision_model(...)" )
+Rel(stride, llmClient, "call_text_model(...)" )
+Rel(llmClient, prompts, "Usa templates")
+Rel(endpoint, schemas, "Monta resposta padrao")
+Rel(llmClient, modeloIA, "HTTP API")
+
+SHOW_LEGEND()
+@enduml

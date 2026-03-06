@@ -1,0 +1,23 @@
+@startuml C2_Containers_Solucao
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_LEFT_RIGHT()
+
+title C2 - Diagrama de Containers\nPipeline de modelagem automatica STRIDE a partir de imagem
+
+Person(usuario, "Usuario Analista")
+System_Ext(modeloIA, "API de Modelo de IA", "OpenAI/Ollama")
+System_Ext(browserStorage, "LocalStorage do Navegador", "Persistencia local de analises")
+
+System_Boundary(boundary, "Analisador de Arquitetura") {
+  Container(frontend, "Frontend Web", "Next.js 16 + React 19", "Upload de imagem/JSON, acompanhamento da execucao e visualizacao de resultados")
+  Container(backend, "Backend API", "FastAPI + Python 3.12", "Endpoints de analise, normalizacao e consolidacao da resposta")
+}
+
+Rel(usuario, frontend, "Envia diagrama e analisa resultado", "Browser")
+Rel(frontend, backend, "POST /api/v1/analyze-image\nPOST /api/v1/analyze-json", "HTTPS/JSON")
+Rel(backend, modeloIA, "Extracao de arquitetura e analise STRIDE", "API HTTP")
+Rel(frontend, browserStorage, "Salvar/Reabrir/Exportar analises", "Web Storage API")
+
+SHOW_LEGEND()
+@enduml
