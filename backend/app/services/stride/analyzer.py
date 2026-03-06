@@ -13,5 +13,5 @@ def threat_modeling(architecture: dict) -> dict:
     )
     execution_time = time.time() - start_time
     json_content = json.loads(content)
-    json_content["executionTime"] = execution_time
+    json_content["threatReports"]["executionTime"] = execution_time
     return json_content
